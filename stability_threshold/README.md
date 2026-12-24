@@ -4,7 +4,7 @@
 
 [Lean 4 project](lean/) · [Main proofs](lean/Stability/Main.lean)
 
-This is aformalization in Lean of the paper [The stability threshold for colouring reconfiguration](thestabilitythreshold.pdf)
+This is a formalization in Lean of the paper [The stability threshold for colouring reconfiguration](thestabilitythreshold.pdf)
 The ReadMe file that you are currently reading has been lightly edited by the author, but the rest of the Lean formalization has been entirely AI-generated.
 
 Suppose we are given a graph $G$ and an integer $k$. The reconfiguration graph $R_k(G)$ is the graph that has the proper $k$-colourings of $G$ as vertices, two of which are adjacent if and only if they differ on precisely one vertex of $G$. The \emph{stability threshold} of a graph $G$ is defined as the least integer $k(G)$ such that the reconfiguration graph of proper $k$-colourings of $G$ has the same diameter for all $k\ge k(G)$. 

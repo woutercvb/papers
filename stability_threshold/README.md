@@ -5,7 +5,7 @@
 [Lean 4 project](lean/) · [Main proofs](lean/Stability/Main.lean)
 
 This is a formalization in Lean of the paper [The stability threshold for colouring reconfiguration](thestabilitythreshold.pdf).
-This intro of the ReadMe file that you are currently reading has been lightly edited by the author, but the rest has been entirely AI-generated, only based on the .pdf file of the final version of the manuscript that was submitted to arXiv on December 24th 2026.
+The ReadMe file that you are currently reading has been lightly edited by the author, but the rest has been entirely AI-generated, only based on the .pdf file of the final version of the manuscript that was submitted to arXiv on December 24th 2026.
 
 Summary of the results: Suppose we are given a graph $G$ and an integer $k$. The reconfiguration graph $R_k(G)$ is the graph that has the proper $k$-colourings of $G$ as vertices, two of which are adjacent if and only if they differ on precisely one vertex of $G$. The [stability threshold] of a graph $G$ is defined as the least integer $k(G)$ such that $R_k(G)$ has the same diameter for all $k\ge k(G)$. For every $\Delta \ge 3$, it is shown that the largest stability threshold among graphs with maximum degree $\Delta$ is precisely $2\Delta-1$. We also show that there exist $n$-vertex $\Delta$-regular graphs $G$ with matching number $\mu$ for which $n+\mu=\frac{3n}{2}$ and the diameter of $R_{2\Delta-2}(G)$ is strictly larger than $\frac{3n}{2}$, thus disproving a conjecture of Cambie, Cranston and the author.
 

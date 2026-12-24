@@ -1,0 +1,32 @@
+name: Stability threshold • Lean
+
+on:
+  workflow_dispatch:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      # Stage this nested project at the root of the temporary runner workspace.
+      - name: Prepare the stability threshold project
+        run: |
+          project=stability-threshold/lean
+          cp -R "$project/Stability" "$project"/*.lean "$project/lean-toolchain" "$project/lakefile.toml" "$project/lake-manifest.json" .
+      - name: Install Lean and fetch Mathlib cache
+        uses: leanprover/lean-action@f807b338d95de7813c5c50d018f1c23c9b93b4ec
+        with:
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: true
+      - name: Check proofs
+        run: lake build
+      - name: Audit axiom dependencies
+        run: lake env lean Audit.lean

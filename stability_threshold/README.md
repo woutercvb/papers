@@ -32,13 +32,15 @@ theorem theorem1 (D : ℕ) (hd : 0 < D) :
     classThreshold (regularClass D) = max (D+2) (2*D-1)
 ```
 
-Here `cutoff D` denotes `max (D+2) (2*D-1)`.
+
 
 ```lean
 theorem extremal (hd : 0 < D) :
     ∃ (V : Type) (_ : Fintype V) (G : Graph V),
       Connected G ∧ Regular G D ∧ threshold G = cutoff D
 ```
+
+Here `cutoff D` denotes `max (D+2) (2*D-1)`.
 
 [Read the proofs in Lean](lean/Stability/Main.lean)
 

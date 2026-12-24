@@ -18,7 +18,7 @@ The stability threshold of $G$ is the least positive integer $t$ such that $\tex
 For every $\Delta\ge 1$, the largest stability threshold among finite simple graphs of maximum degree exactly $\Delta$ is
 
 $$
-\max\{\Delta+2,\,2\Delta-1\}.
+\boxed{\max\left\lbrace\Delta+2,\,2\Delta-1\right\rbrace}.
 $$
 
 The same maximum holds for $\Delta$-regular graphs. A connected $\Delta$-regular graph attains it.

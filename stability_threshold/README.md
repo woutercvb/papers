@@ -18,7 +18,7 @@ The stability threshold of $G$ is the least positive integer $t$ such that $\tex
 For every $\Delta\ge 1$, the largest stability threshold among finite simple graphs of maximum degree exactly $\Delta$ is
 
 $$
-\boxed{\max\{\Delta+2,\,2\Delta-1\}}.
+\max\{\Delta+2,\,2\Delta-1\}.
 $$
 
 The same maximum holds for $\Delta$-regular graphs. A connected $\Delta$-regular graph attains it.
@@ -51,7 +51,7 @@ Here `cutoff D` denotes `max (D+2) (2*D-1)`.
 For every $\Delta\ge 4$ and $\Delta+2\le k\le 2\Delta-2$, there exists a connected $\Delta$-regular graph $G$ with a perfect matching for which
 
 $$
-n+\mu(G)=\frac{3n}{2}<\text{diam}R_k(G)<\infty.
+n(G)+\mu(G)=\frac{3n}{2}<\text{diam}R_k(G)<\infty.
 $$
 
 <details>

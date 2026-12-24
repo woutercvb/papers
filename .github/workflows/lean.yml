@@ -1,32 +1,111 @@
-name: Stability threshold • Lean
+name: Check Lean papers
 
 on:
-  workflow_dispatch:
   push:
+    branches: ['**']
+    paths:
+      - '*/lean/**'
+      - '.github/workflows/lean.yml'
   pull_request:
+    paths:
+      - '*/lean/**'
+      - '.github/workflows/lean.yml'
+  workflow_dispatch:
+    inputs:
+      paper:
+        description: Paper folder name (leave blank for all papers)
+        required: false
+        type: string
 
 permissions:
   contents: read
 
 jobs:
-  verify:
+  discover:
     runs-on: ubuntu-latest
+    outputs:
+      papers: ${{ steps.select.outputs.papers }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: select
+        name: Find affected Lean projects
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          PAPER: ${{ inputs.paper }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+
+          def git(*args):
+              return subprocess.run(['git', *args], stdout=subprocess.DEVNULL).returncode
+
+          base = os.environ.get('BASE', '')
+          paper = os.environ.get('PAPER', '').strip()
+          def changed(path):
+              return git('diff', '--quiet', base, 'HEAD', '--', ':(literal)' + path) != 0
+
+          # Check everything on first push, workflow edits or missing history.
+          all_projects = (not base or not base.strip('0') or
+                          git('cat-file', '-e', base + '^{commit}') != 0 or
+                          changed('.github/workflows/lean.yml'))
+          selected = []
+          for folder in sorted(Path('.').glob('*/lean')):
+              if folder.is_symlink() or folder.parent.is_symlink() or not folder.is_dir():
+                  continue
+              name = folder.parent.name
+              if paper and name != paper:
+                  continue
+              if not (all_projects or changed(str(folder))):
+                  continue
+              if not (folder / 'lean-toolchain').is_file() or not any(
+                  (folder / f).is_file() for f in ('lakefile.toml', 'lakefile.lean')
+              ):
+                  raise SystemExit(f'Incomplete Lean project in {folder}')
+              selected.append(name)
+          if paper and not selected:
+              raise SystemExit(f'Unknown paper folder: {paper!r}')
+          print('Selected projects:', selected)
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              print('papers=' + json.dumps(selected), file=out)
+          PY
+
+  verify:
+    needs: discover
+    if: needs.discover.outputs.papers != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        paper: ${{ fromJSON(needs.discover.outputs.papers) }}
+    name: Verify ${{ matrix.paper }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      # Stage this nested project at the root of the temporary runner workspace.
-      - name: Prepare the stability threshold project
-        run: |
-          project=stability-threshold/lean
-          cp -R "$project/Stability" "$project"/*.lean "$project/lean-toolchain" "$project/lakefile.toml" "$project/lake-manifest.json" .
-      - name: Install Lean and fetch Mathlib cache
+          path: sources
+      - name: Prepare project in the temporary runner workspace
+        env:
+          PAPER: ${{ matrix.paper }}
+        run: cp -R "sources/$PAPER/lean/." .
+      - name: Install Lean
         uses: leanprover/lean-action@f807b338d95de7813c5c50d018f1c23c9b93b4ec
         with:
           auto-config: false
           use-github-cache: false
-          use-mathlib-cache: true
-      - name: Check proofs
+          use-mathlib-cache: false
+      - name: Fetch Mathlib cache when applicable
+        run: |
+          if grep -q 'mathlib' lakefile.*; then
+            lake exe cache get
+          fi
+      - name: Build proofs
         run: lake build
-      - name: Audit axiom dependencies
-        run: lake env lean Audit.lean
+      - name: Audit axiom dependencies when provided
+        run: |
+          if [ -f Audit.lean ]; then
+            lake env lean Audit.lean
+          fi

@@ -8,7 +8,7 @@ A recolouring step changes the colour of one vertex while keeping the colouring 
 
 ## Theorem 1 — The exact stability threshold
 
-The stability threshold of $G$ is the least positive integer $t$ such that $\operatorname{diam} R_k(G)=n+\mu(G)$ for every $k\ge t$.
+The stability threshold of $G$ is the least positive integer $t$ such that $\text{diam} R_k(G)=n+\mu(G)$ for every $k\ge t$.
 
 For every $\Delta\ge 1$, the largest stability threshold among finite simple graphs of maximum degree exactly $\Delta$ is
 
@@ -44,7 +44,7 @@ theorem extremal (hd : 0 < D) :
 For every $\Delta\ge 4$ and $\Delta+2\le k\le 2\Delta-2$, there exists a connected $\Delta$-regular graph $G$ with a perfect matching for which
 
 $$
-n+\mu(G)=\frac{3n}{2}<\operatorname{diam}R_k(G)<\infty.
+n+\mu(G)=\frac{3n}{2}<\text{diam}R_k(G)<\infty.
 $$
 
 <details>

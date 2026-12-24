@@ -4,12 +4,18 @@
 
 [Lean 4 project](lean/) · [Main proofs](lean/Stability/Main.lean)
 
-A recolouring step changes the colour of one vertex while keeping the colouring proper. The graph $R_k(G)$ has the proper $k$-colourings of $G$ as vertices and these steps as edges. Write $n=|V(G)|$ and let $\mu(G)$ be the maximum size of a matching.
+This is aformalization in Lean of the paper [The stability threshold for colouring reconfiguration](thestabilitythreshold.pdf)
+The ReadMe file that you are currently reading has been lightly edited by the author, but the rest of the Lean formalization has been entirely AI-generated.
+
+Suppose we are given a graph $G$ and an integer $k$. The reconfiguration graph $R_k(G)$ is the graph that has the proper $k$-colourings of $G$ as vertices, two of which are adjacent if and only if they differ on precisely one vertex of $G$. The \emph{stability threshold} of a graph $G$ is defined as the least integer $k(G)$ such that the reconfiguration graph of proper $k$-colourings of $G$ has the same diameter for all $k\ge k(G)$. 
+For every $\Delta \ge 3$, it is shown that the largest stability threshold among graphs with maximum degree $\Delta$ is precisely $2\Delta-1$. We also show that there exist $n$-vertex $\Delta$-regular graphs $G$ with matching number $\mu$ for which $n+\mu=\frac{3n}{2}$ and the diameter of $R_{2\Delta-2}(G)$ is strictly larger than $\frac{3n}{2}$.
+
+
+Theorem 1 and Theorem 2 below are the formalized statements of the main results of the paper.
 
 ## Theorem 1 — The exact stability threshold
 
-The stability threshold of $G$ is the least positive integer $t$ such that $\text{diam} R_k(G)=n+\mu(G)$ for every $k\ge t$.
-
+The stability threshold of $G$ is the least positive integer $t$ such that $\text{diam} R_k(G)=n+\mu$ for every $k\ge t$.
 For every $\Delta\ge 1$, the largest stability threshold among finite simple graphs of maximum degree exactly $\Delta$ is
 
 $$
@@ -58,7 +64,7 @@ theorem theorem2 (hd : 4 ≤ D) (lo : D+2 ≤ k) (hi : k ≤ 2*D-2) :
       ↑(3 * Fintype.card V / 2 : ℕ) < diameter G k ∧ diameter G k < ⊤
 ```
 
-A perfect matching makes the number of vertices even, so the division by two is exact. The symbol `⊤` denotes infinite diameter.
+The symbol `⊤` denotes infinite diameter.
 
 [Read the proof in Lean](lean/Stability/Main.lean) · [Construction of arbitrarily large examples](lean/Stability/Family.lean)
 

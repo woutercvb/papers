@@ -1,10 +1,10 @@
 # The stability threshold for colouring reconfiguration
 
-Lean 4 formalization of the proofs in W. Cames van Batenburg's paper of the same title.
+Lean 4 formalization of the proofs in W. Cames van Batenburg's paper of the same title. The two main results are:
 
-For each positive maximum degree $\Delta$, the largest stability threshold is the maximum of $\Delta+2$ and $2\Delta-1$.
+(i) For each $\Delta \ge 1$, the largest stability threshold among graphs with maximum degree $\Delta$ is precisely the maximum of $\Delta+2$ and $2\Delta-1$.
 
-The maximum is attained by a connected $\Delta$-regular graph. For every $\Delta\ge 4$ and $\Delta+2\le k\le 2\Delta-2$, there are connected regular examples of graphs $G$ with a perfect matching and reconfiguration diameter strictly greater than $3|V(G)|/2$.
+(ii) For every $\Delta\ge 4$ and $\Delta+2\le k\le 2\Delta-2$, there are connected regular examples of graphs $G$ with a perfect matching and reconfiguration diameter strictly greater than $3|V(G)|/2$.
 
 ## Build and verify
 
